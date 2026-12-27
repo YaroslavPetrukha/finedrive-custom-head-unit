@@ -31,7 +31,7 @@ const text = (html) => decode(html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, 
 
 // Read every page once.
 const pages = new Map();
-for (const f of files.filter((f) => f.endsWith(".html"))) {
+for (const f of files.filter((f) => f.endsWith(".html") && !/^google[0-9a-f]{16}\.html$/.test(f))) {
   const live = readFileSync(join(dist, f), "utf8").replace(/<!--[\s\S]*?-->/g, "");
   const body = live.replace(/(<(script|style)\b[^>]*>)[\s\S]*?(<\/\2>)/gi, "$1$3");
   const every = [...body.matchAll(TAG)].map((m) => ({ name: m[0].match(/^<([\w-]+)/)[1].toLowerCase(), a: attrs(m[0]), at: m.index }));

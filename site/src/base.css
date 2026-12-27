@@ -112,6 +112,9 @@ code{font-size:.92em}
 
 footer{padding:40px var(--m) 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;font-size:16px;color:var(--mu)}
 footer p+p{margin-top:6px}
+footer .sign{grid-column:1/-1}
+footer .sign a{font:500 clamp(32px,5vw,72px)/1.1 var(--poster);letter-spacing:-.02em;color:var(--tx);text-decoration:none}
+footer .sign a:hover{color:var(--ac)}
 footer nav{display:flex;flex-wrap:wrap;gap:16px 72px}
 footer ul{list-style:none}
 footer a{display:inline-flex;align-items:center;min-height:36px;color:var(--mu)}

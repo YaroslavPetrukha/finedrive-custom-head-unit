@@ -47,7 +47,7 @@ ${tail}</body>
 
   const top = (page, t) => {
     const cur = (s) => (s === page.slug && page.type !== "404" ? ' aria-current="page"' : "");
-    return `<header class="top"><a class="name" href="${at(HOME[page.lang])}"${cur(HOME[page.lang])}>${esc(t.site)}</a>
+    return `<header class="top"><a class="name" href="${at(HOME[page.lang])}"${cur(HOME[page.lang])}>${esc(cfg.maker)}</a>
 <nav class="pages" aria-label="${esc(t.nav.pages)}">${own(page.lang).map((s) => `<a href="${at(s)}"${cur(s)}>${esc(t.navShort[s])}</a>`).join("")}${t.navIn ? `<span class="in">${esc(t.navIn)}</span>` : ""}${INNER.map((s) => `<a href="${at(s)}"${cur(s)}${page.lang === "en" ? "" : ' hreflang="en"'}>${esc(t.navShort?.[s] ?? t.nav[s])}</a>`).join("")}</nav>
 <nav class="langs" aria-label="${esc(t.nav.langs)}">${Object.keys(HOME).map((l) => `<a href="${at(HOME[l])}" lang="${l}" hreflang="${l}"${cur(HOME[l])}>${NAMES[l]}</a>`).join("")}</nav></header>`;
   };
@@ -55,7 +55,7 @@ ${tail}</body>
   const issue = (t) => `${cfg.repo}/issues/new?template=${encodeURIComponent(cfg.issueTemplate)}&title=${encodeURIComponent(t.askTitle)}`;
   const ask = (t) => `<section class="ask" aria-labelledby="h-ask"><h2 id="h-ask">${esc(t.ask)}</h2><div><a class="go" href="${esc(issue(t))}">${esc(t.askBtn)}</a><p class="cap">${esc(t.askNote)}</p></div></section>`;
 
-  const foot = (page, t) => `<footer><div>${t.foot.map((x) => `<p>${esc(x)}</p>`).join("")}</div>
+  const foot = (page, t) => `<footer><p class="sign"><a href="${cfg.repo.replace(/\/[^/]+$/, "")}" rel="author">${esc(cfg.maker)}</a></p><div>${t.foot.map((x) => `<p>${esc(x)}</p>`).join("")}</div>
 <nav aria-label="${esc(t.all)}"><ul>${["", ...own(page.lang), ...INNER].map((s) => s === "" ? `<li><a href="${at(HOME[page.lang])}">${esc(t.nav[""])}</a></li>` : `<li><a href="${at(s)}"${isOwn(s, page.lang) ? "" : ' hreflang="en"'}>${esc(t.nav[s])}</a></li>`).join("")}</ul>
 <ul>${Object.keys(HOME).map((l) => `<li><a href="${at(HOME[l])}" lang="${l}" hreflang="${l}">${NAMES[l]}</a></li>`).join("")}<li><a href="${cfg.repo}">GitHub</a></li></ul></nav></footer>`;
 

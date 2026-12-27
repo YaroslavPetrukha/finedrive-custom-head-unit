@@ -66,6 +66,10 @@ Not ours, not tested by us:
 
 Tests on a computer came before each trip to the car, the factory system stayed, and the unit's log was read afterwards. The owner set the idea and the pace, did the design and the debugging; an AI, Claude, put the program together and wrote the code. [Step by step](https://yaroslavpetrukha.github.io/finedrive-custom-head-unit/how-it-was-made/).
 
+## Made by
+
+**Petrukha Soft**, [@YaroslavPetrukha](https://github.com/YaroslavPetrukha).
+
 ## Not affiliated
 
 This project has no connection with FineDrive, Chevrolet, Google, Waze or YouTube.

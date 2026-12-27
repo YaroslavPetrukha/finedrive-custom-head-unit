@@ -52,7 +52,7 @@ function jsonld(page, { cfg, media }) {
     headline: page.h1Text, description: page.description, inLanguage: page.lang,
     url, mainEntityOfPage: url,
     image: { "@type": "ImageObject", url: cardUrl(cfg, page), ...CARD },
-    author, datePublished: cfg.datePublished || page.dateChecked, dateModified: page.dateChecked,
+    author, publisher: { "@type": "Organization", name: cfg.maker, url: owner }, datePublished: cfg.datePublished || page.dateChecked, dateModified: page.dateChecked,
     isPartOf: { "@type": "WebSite", ...site, url: home, name: SITE_NAME }
   });
 
