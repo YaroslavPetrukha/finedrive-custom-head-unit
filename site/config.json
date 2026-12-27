@@ -1,0 +1,7 @@
+{
+  "origin": "https://yaroslavpetrukha.github.io",
+  "base": "/finedrive-custom-head-unit/",
+  "published": true,
+  "repo": "https://github.com/YaroslavPetrukha/finedrive-custom-head-unit",
+  "issueTemplate": "finedrive-model.yml"
+}

@@ -1,0 +1,22 @@
+name: "Correct a text · Виправити текст · 문구 수정 제안"
+description: "Something on the site is wrong or sounds unnatural. · На сайті щось неправильно або звучить дивно. · 틀리거나 어색한 표현을 알려 주세요."
+title: "Text: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Do not post number plates, addresses, VIN or faces.
+        Це бачать усі. Не публікуйте номерні знаки, адреси, VIN чи обличчя.
+        이 글은 누구나 볼 수 있습니다. 차량 번호판, 주소, 차대번호(VIN), 얼굴은 올리지 마세요.
+  - type: textarea
+    id: now
+    attributes:
+      label: "The text now · Як є зараз · 지금 문구"
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: "Better · Як краще · 더 나은 표현"
+    validations:
+      required: true

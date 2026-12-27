@@ -1,0 +1,110 @@
+/* Live demo of the interface. Every size inside the screen is N * --u, where --u is 1/1024 of the screen width. */
+.fd-host{position:relative;width:100%;aspect-ratio:1024/600}
+.fd{container-type:inline-size;width:100%;aspect-ratio:1024/600;position:relative;overflow:hidden;background:#101418;border-radius:var(--fd-radius,0)}
+.fd *{box-sizing:border-box;margin:0;padding:0}
+.fd-s{--u:calc(100cqw / 1024);--bg:#101418;--tx:#e6eaef;--mu:#a3acaf;--ln:#5b666b;--hair:#20262a;--dock:#1a1e22;--on:#282d31;--ac:#5bd6e6;--am:#f2ae4e;
+  position:absolute;inset:0;background:var(--bg);color:var(--tx);font:500 calc(32*var(--u))/1.25 Manrope,"FD KR",system-ui,sans-serif;letter-spacing:0;text-align:left;transition:background-color .45s,color .45s;-webkit-tap-highlight-color:transparent}
+.fd-s[data-look=night]{--bg:#06090d;--tx:#a7b0b7;--mu:#7e898e;--ln:#48545a;--hair:#12171b;--dock:#0d1114;--on:#181c20;--ac:#3a919d;--am:#c8913f}
+.fd-s button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;border-radius:calc(12*var(--u));touch-action:manipulation}
+.fd-s button:focus-visible,.fd-win:focus-visible{outline:max(2px,calc(4*var(--u))) solid var(--ac);outline-offset:calc(3*var(--u))}
+.fd-s svg{display:block;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fd-s .mu{color:var(--mu)}.fd-s .big{font-family:Unbounded,Manrope,sans-serif;font-weight:300;line-height:1;white-space:nowrap}
+.fd-v{position:absolute;inset:0}
+.fd-v>*{position:absolute}
+.fd-v h3{font-size:calc(46*var(--u));font-weight:500;line-height:1.2;white-space:nowrap}
+.fd-t{right:calc(58*var(--u));top:calc(38*var(--u));color:var(--mu);font-variant-numeric:tabular-nums}
+.fd-sky{inset:0;transition:opacity .45s}
+.fd-sky svg{width:100%;height:100%;stroke:none}
+.fd-s[data-look=night] .fd-sky{opacity:.42}
+.fd-h{left:calc(40*var(--u));top:calc(28*var(--u))}
+.fd-back{height:calc(68*var(--u));display:flex;align-items:center;gap:calc(20*var(--u));padding:0 calc(16*var(--u))!important}
+.fd-back svg{width:calc(20*var(--u));height:calc(32*var(--u));color:var(--mu)}
+.fd-gear{right:calc(42*var(--u));top:calc(24*var(--u));width:calc(72*var(--u));height:calc(72*var(--u));display:grid;place-items:center;color:var(--mu)!important}
+.fd-gear svg{width:calc(38*var(--u));height:calc(38*var(--u))}
+.fd-clock{left:calc(52*var(--u));top:calc(76*var(--u));font-size:calc(172*var(--u));letter-spacing:-.035em}
+.fd-date{left:calc(58*var(--u));top:calc(216*var(--u));height:calc(72*var(--u));display:flex;align-items:center;gap:calc(32*var(--u));white-space:nowrap}
+.fd-wx{height:calc(72*var(--u));padding:0 calc(14*var(--u))!important;display:flex;align-items:center;gap:calc(12*var(--u));color:var(--mu)!important}
+.fd-wx svg{width:calc(28*var(--u));height:calc(28*var(--u))}
+.fd-spd{right:calc(58*var(--u));top:calc(126*var(--u));text-align:right}
+.fd-spd .big{font-size:calc(112*var(--u));display:block}
+.fd-track{left:calc(58*var(--u));width:calc(560*var(--u))}
+.fd-track b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fd-track.s{top:calc(374*var(--u))}.fd-track.s b{font-size:calc(42*var(--u));line-height:1.35}
+.fd-track.l{top:calc(100*var(--u));width:calc(908*var(--u))}.fd-track.l b{font-size:calc(104*var(--u));line-height:1.3;letter-spacing:-.01em}.fd-track.l span{font-size:calc(40*var(--u))}
+.fd-pl{right:calc(36*var(--u));top:calc(371*var(--u));display:flex;align-items:center;gap:calc(52*var(--u))}
+.fd-pl button{width:calc(88*var(--u));height:calc(100*var(--u));display:grid;place-items:center;border-radius:calc(50*var(--u))}
+.fd-pl svg{width:calc(36*var(--u));height:calc(36*var(--u));fill:currentColor}
+.fd-pl .pp{width:calc(100*var(--u));position:relative}
+.fd-pl .pp .ring{position:absolute;inset:calc(6*var(--u));width:auto;height:auto;fill:none;transform:rotate(-90deg)}
+.fd-pl .ring circle:first-child{stroke:var(--ln)}.fd-pl .ring circle:last-child{stroke:var(--ac)}
+.fd-dock{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16*var(--u));height:calc(76*var(--u));padding:calc(6*var(--u));display:flex;border-radius:calc(38*var(--u));background:var(--dock);transition:background-color .45s,opacity .25s}
+.fd-dock button{position:relative;height:calc(64*var(--u));min-width:calc(96*var(--u));padding:0 calc(30*var(--u));display:flex;align-items:center;border-radius:calc(32*var(--u));color:var(--mu);transition:background-color .25s,color .25s}
+.fd-dock button::after{content:"";position:absolute;inset:calc(-6*var(--u)) 0}
+.fd-dock svg{width:calc(36*var(--u));height:calc(36*var(--u));flex:none}
+.fd-dock span{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:opacity .2s}
+.fd-dock [aria-current]{background:var(--on);color:var(--tx)}
+.fd-dock [aria-current] span{max-width:calc(260*var(--u));opacity:1;margin-left:calc(16*var(--u))}
+.fd-dock i{position:absolute;left:calc(58*var(--u));top:calc(12*var(--u));width:calc(14*var(--u));height:calc(14*var(--u));border-radius:50%;background:var(--am)}
+.fd-list{left:calc(42*var(--u));right:calc(42*var(--u));top:calc(118*var(--u));list-style:none}
+.fd-list li,.fd-list button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:calc(74*var(--u));padding:0 calc(16*var(--u));gap:calc(24*var(--u));font-size:calc(36*var(--u))}
+.fd-list li:has(button){padding:0;min-height:0}
+.fd-list .mu,.fd-list small{font-size:calc(30*var(--u));color:var(--mu)}
+.fd-list [aria-pressed=true],.fd-list [aria-current]{position:relative}
+.fd-list [aria-pressed=true]::before,.fd-list [aria-current]::before{content:"";position:absolute;left:calc(-6*var(--u));top:26%;height:48%;width:calc(4*var(--u));background:var(--ac)}
+.fd-list.rows li+li{border-top:max(1px,calc(1.5*var(--u))) solid var(--hair)}
+.fd-list.two{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(36*var(--u))}.fd-list.two li{font-size:calc(32*var(--u));color:var(--mu);min-height:calc(92*var(--u))}.fd-list.two b{color:var(--tx);font-weight:600;white-space:nowrap}
+.fd-err li{display:block!important;min-height:calc(116*var(--u))!important}.fd-err small{display:block}
+.fd-eq{right:calc(58*var(--u));top:calc(136*var(--u));width:calc(500*var(--u));height:calc(320*var(--u));display:flex;justify-content:space-between;color:var(--mu);font-size:calc(28*var(--u));text-align:center}
+.fd-eq div{position:relative;width:calc(80*var(--u));height:100%;padding-top:calc(270*var(--u))}
+.fd-eq div::before{content:"";position:absolute;left:50%;top:0;height:calc(250*var(--u));width:max(1px,calc(2*var(--u)));background:var(--ln)}
+.fd-eq i{position:absolute;left:50%;margin-left:calc(-16*var(--u));top:calc(122*var(--u));width:calc(32*var(--u));height:calc(6*var(--u));background:var(--ac);transition:transform .35s ease;transform:translateY(calc(var(--v)*-1*var(--u)))}
+.fd-warn{left:calc(42*var(--u));top:calc(24*var(--u));height:calc(68*var(--u));padding:0 calc(16*var(--u))!important;display:flex;align-items:center;gap:calc(14*var(--u))}
+.fd-warn svg:first-child{color:var(--am);width:calc(32*var(--u));height:calc(32*var(--u))}
+.fd-chev{width:calc(16*var(--u));height:calc(28*var(--u));flex:none}
+.fd-hot{left:calc(52*var(--u));top:calc(96*var(--u));font-size:calc(174*var(--u));letter-spacing:-.03em}
+.fd-hotl{left:calc(58*var(--u));top:calc(250*var(--u))}
+.fd-side{left:calc(592*var(--u));right:calc(58*var(--u));top:calc(136*var(--u));list-style:none}
+.fd-side li{display:flex;justify-content:space-between;height:calc(54*var(--u));align-items:center;border-bottom:max(1px,calc(1.5*var(--u))) solid var(--hair);color:var(--mu)}
+.fd-side li:nth-child(n+3){border:0}.fd-side b{color:var(--tx);font-weight:600}
+.fd-side button{display:flex;justify-content:space-between;align-items:center;flex:1;height:calc(64*var(--u));color:var(--tx);margin:0 calc(-12*var(--u));padding:0 calc(12*var(--u))}
+.fd-soot{left:calc(58*var(--u));right:calc(58*var(--u));top:calc(398*var(--u));color:var(--mu)}.fd-soot b{color:var(--tx);font-weight:600;margin-left:calc(12*var(--u))}
+.fd-soot::before,.fd-soot::after{content:"";position:absolute;left:0;top:calc(50*var(--u));height:max(1.5px,calc(3*var(--u)));width:100%;background:var(--ln)}.fd-soot::after{width:35%;background:var(--ac)}
+.fd-temp{left:calc(52*var(--u));top:calc(118*var(--u));font-size:calc(174*var(--u));letter-spacing:-.03em}
+.fd-wl,.fd-wr{top:calc(276*var(--u))}.fd-wl{left:calc(58*var(--u))}.fd-wr{right:calc(58*var(--u));color:var(--mu)}
+.fd-graph{left:0;top:calc(350*var(--u));width:100%;height:calc(180*var(--u))}
+.fd-graph svg{width:100%;height:100%;overflow:visible}.fd-graph path{stroke:var(--ln);stroke-width:3}.fd-graph circle{fill:var(--tx);stroke:none}
+.fd-graph text{stroke:none;fill:var(--tx);font:500 40px Manrope,"FD KR",sans-serif;text-anchor:middle}.fd-graph text.h{fill:var(--mu);font-size:32px}
+.fd-map{inset:0 0 calc(102*var(--u)) 0;overflow:hidden;background:#262e33}
+.fd-map span>svg{width:100%;height:100%;stroke:none}
+.fd-s[data-look=night] .fd-map span>svg,.fd-s[data-look=night] .fd-win svg{opacity:.6}
+.fd-win{position:absolute;left:calc(560*var(--u));top:calc(24*var(--u));width:calc(440*var(--u));height:calc(300*var(--u));background:#101418;border-radius:calc(14*var(--u));overflow:hidden;cursor:grab;touch-action:none;box-shadow:0 calc(12*var(--u)) calc(36*var(--u)) #0009}
+.fd-win:active{cursor:grabbing}
+.fd-win>svg{position:absolute;left:0;top:calc(56*var(--u));width:100%;height:calc(244*var(--u));stroke:none}
+.fd-win .grip{position:absolute;left:50%;top:calc(26*var(--u));width:calc(70*var(--u));margin-left:calc(-35*var(--u));height:calc(5*var(--u));border-radius:9px;background:var(--ln)}
+.fd-win button{position:absolute;right:0;top:0;width:calc(80*var(--u));height:calc(64*var(--u));display:grid;place-items:center}
+.fd-win button svg{width:calc(26*var(--u));height:calc(26*var(--u))}
+.fd-pip{right:calc(20*var(--u));bottom:calc(16*var(--u));width:calc(76*var(--u));height:calc(76*var(--u));display:grid;place-items:center;background:var(--dock)!important;border-radius:calc(24*var(--u))!important}
+.fd-pip svg{width:calc(38*var(--u));height:calc(38*var(--u))}.fd-pip[aria-expanded=true]{color:var(--ac)}
+.fd-in>*{animation:fd-in .32s cubic-bezier(.2,.7,.3,1) both}
+@keyframes fd-in{from{opacity:0;translate:0 calc(10*var(--u))}}
+.fd.fd-off{pointer-events:none}
+/* neutral stand-in for the factory menu; replace it with the owner's photo */
+.fd-fac{--u:calc(100cqw / 1024);position:absolute;inset:0;background:#c9cccb;color:#24292b;font:500 calc(34*var(--u))/1.2 "FD KR",sans-serif;padding:calc(28*var(--u))}
+.fd-fac p{font-size:calc(38*var(--u));padding:0 calc(12*var(--u)) calc(22*var(--u));display:flex;justify-content:space-between}
+.fd-fac ul{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(16*var(--u));list-style:none;height:calc(440*var(--u))}
+.fd-fac li{background:#dfe1e0;border:max(1px,calc(2*var(--u))) solid #969c9c;display:grid;place-items:center}
+/* controls outside the screen; a page can restyle them through these variables */
+.fd-bar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font:500 16px/1.3 Manrope,"FD KR",system-ui,sans-serif;color:var(--fd-bar-tx,#a3acaf)}
+.fd-seg{display:flex;flex-wrap:wrap;border:0;margin:0;padding:0;gap:4px}
+.fd-bar button{font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid transparent;min-width:44px;min-height:44px;padding:0 10px;cursor:pointer}
+.fd-bar button:hover{color:var(--fd-bar-on,#e6eaef)}
+.fd-bar button[aria-pressed=true]{color:var(--fd-bar-on,#e6eaef);border-bottom-color:var(--fd-bar-ac,#5bd6e6)}
+.fd-bar button:focus-visible{outline:3px solid var(--fd-bar-ac,#5bd6e6);outline-offset:2px}
+.fd-full{margin-left:auto}
+.fd-dlg{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#07090b;overflow:hidden}
+.fd-dlg::backdrop{background:#07090b}
+.fd-dlg .fd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,(100vh - 52px)*1.70667);width:min(100vw,(100dvh - 52px)*1.70667)}
+.fd-dlg .fd-x{position:absolute;right:4px;top:0;min-height:44px;padding:0 16px;color:#e6eaef;background:none;border:0;font:500 16px var(--text,Manrope,"FD KR",sans-serif);cursor:pointer;z-index:1}
+.fd-x:focus-visible{outline:2px solid #5bd6e6;outline-offset:-4px}
+@media (orientation:portrait) and (max-width:700px){.fd-dlg .fd{width:min(100vh - 52px,100vw*1.70667);width:min(100dvh - 52px,100vw*1.70667);transform:translate(-50%,-50%) rotate(90deg);top:calc(50% + 24px)}}
+@media (prefers-reduced-motion:reduce){.fd *,.fd-s{animation:none!important;transition:none!important}}

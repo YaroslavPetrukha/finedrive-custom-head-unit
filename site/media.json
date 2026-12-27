@@ -1,0 +1,287 @@
+{
+  "about": "Photos and films: the words for each. The files are in site/media/. A missing file leaves no gap.",
+  "kinds": {
+    "factory": {
+      "en": "Factory system",
+      "uk": "Заводська система",
+      "ko": "기본 시스템"
+    },
+    "early": {
+      "en": "Early build, 22 December 2026, test data",
+      "uk": "Рання збірка, 22 грудня 2026, тестові дані",
+      "ko": "초기 버전, 2026년 12월 22일, 테스트 데이터"
+    },
+    "today": {
+      "en": "Today's interface",
+      "uk": "Теперішній інтерфейс",
+      "ko": "현재 화면"
+    }
+  },
+  "extraScreens": [],
+  "items": {
+    "video-start": {
+      "type": "video",
+      "kind": "today",
+      "orientation": "landscape",
+      "pages": [
+        "/",
+        "/uk/",
+        "/ko/"
+      ],
+      "dropAudio": false,
+      "posterAt": null,
+      "uploadDate": null,
+      "name": {
+        "en": "A FineDrive BF300 starts with its new interface",
+        "uk": "FineDrive BF300 запускається з новим інтерфейсом",
+        "ko": "새 화면으로 시작하는 파인드라이브 BF300"
+      },
+      "alt": {
+        "en": "The unit's screen from power on: the first picture, then the Home screen",
+        "uk": "Екран навігатора після ввімкнення живлення: спершу наша заставка, потім Головна українською",
+        "ko": "전원이 들어온 뒤 새 시작 화면을 거쳐 우크라이나어 홈 화면이 나타나는 BF300"
+      },
+      "caption": {
+        "en": "One uncut shot. First picture at about 8 seconds, Home at about 14 seconds after power.",
+        "uk": "Запуск одним кадром, без монтажу: перша картинка приблизно за 8 секунд, Головна приблизно за 14.",
+        "ko": "편집 없이 찍은 시작 과정. 첫 화면까지 약 8초, 홈 화면까지 약 14초입니다. 화면 글자는 우크라이나어입니다."
+      }
+    },
+    "photo-today-home": {
+      "type": "photo",
+      "kind": "today",
+      "orientation": "landscape",
+      "pages": [
+        "/",
+        "/uk/",
+        "/ko/",
+        "/how-it-was-made/",
+        "/windows-ce-car-head-unit/"
+      ],
+      "alt": {
+        "en": "The new interface on the unit's screen in the car",
+        "uk": "Новий інтерфейс на екрані навігатора в машині",
+        "ko": "차 안 BF300에 표시된 새 화면"
+      },
+      "caption": {
+        "en": "The new interface on the real unit, in the car.",
+        "uk": "Новий інтерфейс на справжньому навігаторі, в машині.",
+        "ko": "차에 달린 실제 기기의 새 화면입니다. 화면 글자는 우크라이나어입니다."
+      }
+    },
+    "photo-today-waze": {
+      "type": "photo",
+      "kind": "today",
+      "orientation": "landscape",
+      "pages": [
+        "/",
+        "/uk/",
+        "/ko/",
+        "/phone-apps-old-car-screen/"
+      ],
+      "alt": {
+        "en": "Waze from the phone on the unit's screen in the car",
+        "uk": "Waze з телефону на екрані навігатора в машині",
+        "ko": "차 안 BF300 화면에 나온 휴대폰의 웨이즈(Waze)"
+      },
+      "caption": {
+        "en": "Waze from the phone, on the car's screen.",
+        "uk": "Waze з телефону на екрані авто.",
+        "ko": "휴대폰의 웨이즈(Waze)를 네비 화면에 띄운 모습입니다."
+      }
+    },
+    "film-early-night": {
+      "type": "video",
+      "kind": "early",
+      "orientation": "landscape",
+      "pages": [
+        "/",
+        "/uk/",
+        "/ko/"
+      ],
+      "dropAudio": false,
+      "posterAt": 19.5,
+      "uploadDate": null,
+      "name": {
+        "en": "An early build of the new interface in the car: touches and the reversing camera",
+        "uk": "Рання збірка нового інтерфейсу в машині: дотики й камера заднього ходу",
+        "ko": "차 안에서 찍은 새 화면 초기 버전: 터치와 후방 카메라"
+      },
+      "alt": {
+        "en": "An early build at night: a finger touches the buttons, the reversing camera takes the screen, then Home returns",
+        "uk": "Рання збірка вночі: палець торкається кнопок, екран займає камера заднього ходу, потім повертається Головна",
+        "ko": "밤에 찍은 초기 버전. 손가락으로 버튼을 누르고, 후방 카메라가 나왔다가 홈 화면으로 돌아옵니다"
+      },
+      "caption": {
+        "en": "Touches on the buttons, then reverse gear: the camera appears over our interface, and Home returns. No sound.",
+        "uk": "Дотики до кнопок, потім задня передача: поверх нашого інтерфейсу з'являється камера, а після неї знову Головна. Без звуку.",
+        "ko": "버튼을 누른 뒤 후진 기어를 넣으면 후방 카메라 화면이 나오고, 다시 홈 화면으로 돌아옵니다. 소리는 없습니다. 화면 글자는 우크라이나어입니다."
+      }
+    },
+    "film-factory-start": {
+      "type": "video",
+      "kind": "factory",
+      "orientation": "landscape",
+      "pages": [
+        "/how-it-was-made/"
+      ],
+      "dropAudio": false,
+      "posterAt": 9.2,
+      "uploadDate": null,
+      "name": {
+        "en": "The factory start of the FineDrive BF300",
+        "uk": "Заводський запуск FineDrive BF300",
+        "ko": "파인드라이브 BF300의 기존 시작 화면"
+      },
+      "alt": {
+        "en": "The factory FineDrive start picture on the unit's screen, then the factory menu in Korean",
+        "uk": "Заводська заставка FineDrive на екрані навігатора, потім заводське меню корейською",
+        "ko": "BF300에 파인드라이브 기본 시작 화면이 나온 뒤 한국어 기본 메뉴가 열리는 모습"
+      },
+      "caption": {
+        "en": "How it started before our work: the factory picture, then the factory menu. No sound.",
+        "uk": "Так він запускався до нашої роботи: спершу заставка, потім меню. Без звуку.",
+        "ko": "작업 전의 시작 모습입니다. 기본 시작 화면 다음에 기본 메뉴가 나옵니다. 소리는 없습니다."
+      }
+    },
+    "factory-menu": {
+      "type": "photo",
+      "kind": "factory",
+      "orientation": "landscape",
+      "pages": [
+        "/",
+        "/uk/",
+        "/ko/"
+      ],
+      "alt": {
+        "en": "The factory FineDrive menu, in Korean",
+        "uk": "Заводське меню FineDrive корейською",
+        "ko": "한국어로 된 파인드라이브 기본 메뉴"
+      },
+      "caption": {
+        "en": "The factory menu, photographed in the car.",
+        "uk": "Меню, сфотографоване в машині.",
+        "ko": "차 안에서 찍은 기본 메뉴입니다."
+      }
+    },
+    "photo-factory-menu": {
+      "type": "photo",
+      "kind": "factory",
+      "orientation": "landscape",
+      "pages": [
+        "/",
+        "/uk/",
+        "/ko/"
+      ],
+      "alt": {
+        "en": "The factory FineDrive menu, in Korean, on the unit's screen",
+        "uk": "Заводське меню FineDrive корейською на екрані навігатора",
+        "ko": "BF300 화면에 열린 한국어 파인드라이브 기본 메뉴"
+      },
+      "caption": {
+        "en": "The factory menu. It is still there and can be opened.",
+        "uk": "Лишилася на місці, її можна відкрити.",
+        "ko": "기존 파인드라이브 시스템도 그대로 열 수 있습니다."
+      }
+    },
+    "photo-factory-start": {
+      "type": "photo",
+      "kind": "factory",
+      "orientation": "landscape",
+      "pages": [
+        "/how-it-was-made/"
+      ],
+      "alt": {
+        "en": "The factory FineDrive start picture on the unit's screen",
+        "uk": "Заводська заставка FineDrive на екрані навігатора",
+        "ko": "BF300 화면에 나온 파인드라이브 기본 시작 화면"
+      },
+      "caption": {
+        "en": "The factory start picture, before our work.",
+        "uk": "Заставка до нашої роботи.",
+        "ko": "작업 전의 기본 시작 화면입니다."
+      }
+    },
+    "photo-reversing-day": {
+      "type": "photo",
+      "kind": "factory",
+      "orientation": "landscape",
+      "pages": [
+        "/how-it-was-made/"
+      ],
+      "alt": {
+        "en": "The factory reversing camera by day, with guide lines, on the unit's screen",
+        "uk": "Заводська камера заднього ходу вдень, із напрямними лініями, на екрані навігатора",
+        "ko": "낮에 BF300에 나온 기존 후방 카메라 화면과 주차 안내선"
+      },
+      "caption": {
+        "en": "The factory reversing camera by day, before our work.",
+        "uk": "Камера заднього ходу вдень, до нашої роботи.",
+        "ko": "작업 전 낮에 찍은 기존 후방 카메라 화면입니다."
+      }
+    },
+    "photo-home-night": {
+      "type": "photo",
+      "kind": "early",
+      "orientation": "landscape",
+      "pages": [
+        "/",
+        "/uk/",
+        "/ko/",
+        "/how-it-was-made/"
+      ],
+      "alt": {
+        "en": "An early build of the new Home on the unit's screen at night: a clock, speed, a track and a row of buttons",
+        "uk": "Рання збірка нової Головної на екрані навігатора вночі: годинник, швидкість, трек і ряд кнопок",
+        "ko": "밤에 찍은 새 홈 화면 초기 버전. 시계, 속도, 음악, 버튼 메뉴가 보입니다"
+      },
+      "caption": {
+        "en": "An early Home screen in the car, at night. Today's looks different.",
+        "uk": "Рання Головна в машині, вночі. Теперішня виглядає інакше.",
+        "ko": "밤에 차 안에서 찍은 초기 홈 화면입니다. 지금 화면은 이와 다릅니다. 화면 글자는 우크라이나어입니다."
+      }
+    },
+    "photo-hand-dock": {
+      "type": "photo",
+      "kind": "early",
+      "orientation": "landscape",
+      "pages": [
+        "/",
+        "/uk/",
+        "/ko/",
+        "/phone-apps-old-car-screen/"
+      ],
+      "alt": {
+        "en": "A finger on the play button of an early build, on the unit's screen at night",
+        "uk": "Палець на кнопці відтворення, рання збірка на екрані навігатора вночі",
+        "ko": "밤에 BF300의 초기 버전 화면에서 재생 버튼을 누르는 손가락"
+      },
+      "caption": {
+        "en": "A finger on the early build. Today's interface looks different.",
+        "uk": "Палець на ранній збірці. Теперішній інтерфейс виглядає інакше.",
+        "ko": "초기 버전 화면을 손가락으로 누르는 모습입니다. 지금 화면은 이와 다릅니다. 화면 글자는 우크라이나어입니다."
+      }
+    },
+    "photo-reversing-night": {
+      "type": "photo",
+      "kind": "early",
+      "orientation": "landscape",
+      "pages": [
+        "/",
+        "/uk/",
+        "/ko/",
+        "/how-it-was-made/"
+      ],
+      "alt": {
+        "en": "The reversing camera with guide lines on the unit's screen at night, over an early build",
+        "uk": "Камера заднього ходу з напрямними лініями на екрані навігатора вночі, поверх ранньої збірки",
+        "ko": "밤에 초기 버전에서 나온 후방 카메라 화면과 주차 안내선"
+      },
+      "caption": {
+        "en": "In reverse gear the camera takes the screen, over the early build.",
+        "uk": "На задній передачі екран займає камера, поверх ранньої збірки.",
+        "ko": "초기 버전에서 후진 기어를 넣으면 후방 카메라 화면이 나옵니다."
+      }
+    }
+  }
+}

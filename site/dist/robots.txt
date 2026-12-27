@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yaroslavpetrukha.github.io/finedrive-custom-head-unit/sitemap.xml

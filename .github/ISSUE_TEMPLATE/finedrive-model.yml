@@ -1,0 +1,54 @@
+name: "Tell us your FineDrive model · Напишіть модель · 기기 모델 알려 주기"
+description: "Which unit is in your car, and which language do you want on it? · Який у вас пристрій і яка мова потрібна? · 어떤 기기를 쓰시고, 어떤 언어가 필요하신가요?"
+title: "My unit: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Before you write: this issue is public
+        **Do not post:** number plates, addresses, VIN, faces. Check your photos too: a map or a saved place on the screen can show where you live.
+        A reply or support is not promised.
+
+        ### Перед тим як писати: це бачать усі
+        **Не публікуйте:** номерні знаки, адреси, VIN, обличчя. Перевірте й фото: карта або збережене місце на екрані можуть показати, де ви живете.
+        Відповідь чи допомогу не обіцяємо.
+
+        ### 작성 전에: 이 글은 누구나 볼 수 있습니다
+        **올리지 마세요:** 차량 번호판, 주소, 차대번호(VIN), 얼굴. 사진도 확인해 주세요. 화면의 지도나 저장된 장소로 사는 곳이 드러날 수 있습니다.
+        답변이나 지원은 약속드리지 않습니다.
+  - type: input
+    id: model
+    attributes:
+      label: "Model on the label · Модель на наліпці · 라벨의 모델명"
+      description: "Exactly as written on the unit. Leave out the serial number. · Точно як на пристрої, без серійного номера. · 기기에 적힌 그대로, 일련번호는 빼고 적어 주세요."
+      placeholder: "BF300"
+    validations:
+      required: true
+  - type: input
+    id: car
+    attributes:
+      label: "Car and year · Авто і рік · 차종과 연식"
+      placeholder: "Chevrolet Captiva, 2014"
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: "Language you want · Потрібна мова · 원하는 언어"
+      placeholder: "English · Українська · 한국어"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: "Anything else (optional) · Ще щось (необов’язково) · 추가 내용(선택)"
+      description: "For example, what does not work for you now. · Наприклад, що зараз не працює. · 예: 지금 불편한 점"
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Check before sending · Перевірка перед надсиланням · 보내기 전 확인"
+      options:
+        - label: "No plates, addresses, VIN or faces here, and I know this issue is public. · Тут немає номерів, адрес, VIN чи облич, і я знаю, що це бачать усі. · 번호판, 주소, 차대번호, 얼굴이 없으며 공개 글임을 알고 있습니다."
+          required: true
