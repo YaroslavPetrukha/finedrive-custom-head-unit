@@ -14,7 +14,7 @@
     "today": {
       "en": "Today's interface",
       "uk": "Теперішній інтерфейс",
-      "ko": "현재 화면"
+      "ko": "지금 화면"
     }
   },
   "extraScreens": [],
@@ -37,14 +37,14 @@
         "ko": "새 화면으로 시작하는 파인드라이브 BF300"
       },
       "alt": {
-        "en": "The unit's screen from ignition on: the emblem, our start screen, then the Home screen in Ukrainian",
-        "uk": "Екран навігатора після ввімкнення запалювання: емблема, наша заставка, потім Головна українською",
+        "en": "The unit's screen from ignition on: the emblem, my start screen, then the Home screen in Ukrainian",
+        "uk": "Екран навігатора після ввімкнення запалювання: емблема, моя заставка, потім Головна українською",
         "ko": "시동을 켠 뒤 엠블럼, 새 시작 화면, 우크라이나어 홈 화면이 차례로 나오는 BF300"
       },
       "caption": {
         "en": "One take. The instrument cluster is blurred on purpose. No sound.",
         "uk": "Один дубль. Панель приладів розмито навмисно. Без звуку.",
-        "ko": "한 번에 찍은 영상입니다. 계기판은 일부러 흐리게 처리했습니다. 소리는 없습니다. 화면 글자는 우크라이나어입니다."
+        "ko": "한 번에 찍었습니다. 계기판은 일부러 흐리게 했어요. 소리는 없습니다."
       }
     },
     "photo-today-home": {
@@ -66,7 +66,7 @@
       "caption": {
         "en": "The Home screen. Filmed in the car, 27 December 2026.",
         "uk": "Головна. Знято в машині 27 грудня 2026 року.",
-        "ko": "홈 화면입니다. 2026년 12월 27일 차 안에서 촬영했습니다. 화면 글자는 우크라이나어입니다."
+        "ko": "홈 화면. 2026년 12월 27일, 차에서 찍었습니다."
       }
     },
     "photo-today-splash": {
@@ -79,14 +79,14 @@
         "/ko/"
       ],
       "alt": {
-        "en": "Our own start screen on the unit's screen in the car",
-        "uk": "Наша заставка на екрані навігатора в машині",
+        "en": "My start screen on the unit's screen in the car",
+        "uk": "Моя заставка на екрані навігатора в машині",
         "ko": "차 안 BF300에 표시된 새 시작 화면"
       },
       "caption": {
-        "en": "Our start screen. Filmed in the car, 27 December 2026.",
-        "uk": "Наша заставка. Знято в машині 27 грудня 2026 року.",
-        "ko": "새 시작 화면입니다. 2026년 12월 27일 차 안에서 촬영했습니다. 화면 글자는 우크라이나어입니다."
+        "en": "My start screen. Filmed in the car, 27 December 2026.",
+        "uk": "Моя заставка. Знято в машині 27 грудня 2026 року.",
+        "ko": "새 시작 화면. 2026년 12월 27일, 차에서 찍었습니다."
       }
     },
     "video-phone": {
@@ -115,7 +115,7 @@
       "caption": {
         "en": "The phone's apps. The map is blurred on purpose. The page in the window had not loaded. No sound.",
         "uk": "Програми телефону. Карту розмито навмисно. Сторінка у вікні не встигла завантажитися. Без звуку.",
-        "ko": "휴대폰 앱입니다. 지도는 일부러 흐리게 처리했습니다. 창 안의 페이지는 아직 열리지 않은 상태입니다. 소리는 없습니다. 화면 글자는 우크라이나어입니다."
+        "ko": "네비에 뜬 휴대폰 앱. 지도는 일부러 흐리게 했어요. 작은 창 안의 페이지는 아직 안 열린 상태입니다. 소리는 없습니다."
       }
     },
     "photo-today-waze": {
@@ -136,7 +136,7 @@
       "caption": {
         "en": "Waze from the phone, on the car's screen.",
         "uk": "Waze з телефону на екрані авто.",
-        "ko": "휴대폰의 웨이즈(Waze)를 네비 화면에 띄운 모습입니다."
+        "ko": "휴대폰의 웨이즈(Waze)가 네비에 떴습니다."
       }
     },
     "film-early-night": {
@@ -162,9 +162,9 @@
         "ko": "밤에 찍은 초기 버전. 손가락으로 버튼을 누르고, 후방 카메라가 나왔다가 홈 화면으로 돌아옵니다"
       },
       "caption": {
-        "en": "Reverse gear: the camera appears over our interface, then Home returns. No sound.",
-        "uk": "Задня передача: поверх нашого інтерфейсу з'являється камера, а після неї знову Головна. Без звуку.",
-        "ko": "후진 기어를 넣으면 후방 카메라 화면이 나오고, 다시 홈 화면으로 돌아옵니다. 소리는 없습니다. 화면 글자는 우크라이나어입니다."
+        "en": "Reverse gear: the camera takes over, then Home comes back. An early build. No sound.",
+        "uk": "Задня передача: екран забирає камера, а потім знову Головна. Рання збірка. Без звуку.",
+        "ko": "초기 버전입니다. 후진 기어를 넣으면 카메라가 나오고, 끝나면 홈 화면으로 돌아와요. 소리는 없습니다."
       }
     },
     "film-factory-start": {
@@ -188,9 +188,9 @@
         "ko": "BF300에 파인드라이브 기본 시작 화면이 나온 뒤 한국어 기본 메뉴가 열리는 모습"
       },
       "caption": {
-        "en": "How it started before our work: the factory picture, then the factory menu. No sound.",
-        "uk": "Так він запускався до нашої роботи: спершу заставка, потім меню. Без звуку.",
-        "ko": "작업 전의 시작 모습입니다. 기본 시작 화면 다음에 기본 메뉴가 나옵니다. 소리는 없습니다."
+        "en": "How it used to start: the factory picture, then the factory menu. No sound.",
+        "uk": "Так він запускався раніше: спершу заставка, потім меню. Без звуку.",
+        "ko": "바꾸기 전에는 이렇게 켜졌어요. 시작 화면이 나오고 기본 메뉴가 열립니다. 소리는 없습니다."
       }
     },
     "factory-menu": {
@@ -209,8 +209,8 @@
       },
       "caption": {
         "en": "The factory menu, photographed in the car.",
-        "uk": "Меню, сфотографоване в машині.",
-        "ko": "차 안에서 찍은 기본 메뉴입니다."
+        "uk": "Заводське меню, фото з машини.",
+        "ko": "차에서 찍은 기본 메뉴."
       }
     },
     "photo-factory-menu": {
@@ -229,8 +229,8 @@
       },
       "caption": {
         "en": "The factory menu. It is still there and can be opened.",
-        "uk": "Лишилася на місці, її можна відкрити.",
-        "ko": "기존 파인드라이브 시스템도 그대로 열 수 있습니다."
+        "uk": "Заводське меню нікуди не поділося, його можна відкрити.",
+        "ko": "원래 메뉴도 그대로 있습니다. 열 수 있어요."
       }
     },
     "photo-factory-start": {
@@ -246,9 +246,9 @@
         "ko": "BF300 화면에 나온 파인드라이브 기본 시작 화면"
       },
       "caption": {
-        "en": "The factory start picture, before our work.",
-        "uk": "Заставка до нашої роботи.",
-        "ko": "작업 전의 기본 시작 화면입니다."
+        "en": "The old start picture.",
+        "uk": "Стара заставка.",
+        "ko": "바꾸기 전의 기본 시작 화면."
       }
     },
     "photo-reversing-day": {
@@ -264,9 +264,9 @@
         "ko": "낮에 BF300에 나온 기존 후방 카메라 화면과 주차 안내선"
       },
       "caption": {
-        "en": "The factory reversing camera by day, before our work.",
-        "uk": "Камера заднього ходу вдень, до нашої роботи.",
-        "ko": "작업 전 낮에 찍은 기존 후방 카메라 화면입니다."
+        "en": "The reversing camera by day, still with the factory system.",
+        "uk": "Камера заднього ходу вдень, ще із заводською системою.",
+        "ko": "바꾸기 전, 낮에 찍은 후방 카메라 화면."
       }
     },
     "photo-home-night": {
@@ -287,7 +287,7 @@
       "caption": {
         "en": "An early Home screen in the car, at night. Today's looks different.",
         "uk": "Рання Головна в машині, вночі. Теперішня виглядає інакше.",
-        "ko": "밤에 차 안에서 찍은 초기 홈 화면입니다. 지금 화면은 이와 다릅니다. 화면 글자는 우크라이나어입니다."
+        "ko": "밤에 차에서 찍은 초기 버전 홈 화면. 지금은 다르게 생겼어요."
       }
     },
     "photo-hand-dock": {
@@ -308,7 +308,7 @@
       "caption": {
         "en": "A finger on the early build. Today's interface looks different.",
         "uk": "Палець на ранній збірці. Теперішній інтерфейс виглядає інакше.",
-        "ko": "초기 버전 화면을 손가락으로 누르는 모습입니다. 지금 화면은 이와 다릅니다. 화면 글자는 우크라이나어입니다."
+        "ko": "초기 버전을 눌러 보는 손가락. 지금 화면은 다르게 생겼어요."
       }
     },
     "photo-reversing-night": {
@@ -327,9 +327,9 @@
         "ko": "밤에 초기 버전에서 나온 후방 카메라 화면과 주차 안내선"
       },
       "caption": {
-        "en": "In reverse gear the camera takes the screen, over the early build.",
-        "uk": "На задній передачі екран займає камера, поверх ранньої збірки.",
-        "ko": "초기 버전에서 후진 기어를 넣으면 후방 카메라 화면이 나옵니다."
+        "en": "An early build in reverse gear: the camera takes the screen.",
+        "uk": "Рання збірка, задня передача: екран займає камера.",
+        "ko": "초기 버전. 후진 기어를 넣으면 카메라가 화면을 차지합니다."
       }
     }
   }

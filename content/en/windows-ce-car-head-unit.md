@@ -1,6 +1,6 @@
 ---
-title: "Windows CE car head unit: what one owner made it do"
-description: "What a Windows CE 7 car unit can still do: a new C++ and Win32 interface, music, weather, car data and phone apps on one FineDrive BF300."
+title: "Windows CE car head unit: what I made mine do"
+description: "What a Windows CE 7 car unit can still do: a new C++ and Win32 interface, music, weather, car data and phone apps on my FineDrive BF300."
 url: /windows-ce-car-head-unit/
 lang: en
 hreflang_group: none
@@ -11,23 +11,21 @@ date_checked: 2026-12-27
 
 # What can a Windows CE car unit still do?
 
-This car unit now starts, by itself, into a program its factory never made.
+More than its factory menu lets on. The one in my car now starts into my own program, with a clock, weather, music and data from the car.
 
-A Windows CE car unit can run a new interface if someone writes one for that exact unit. On one FineDrive BF300 with Windows Embedded Compact 7, our own program shows a clock, weather, music and car data. This does not make it an Android unit, and other units may behave differently.
-
-**The limits:** we tested one BF300 and no other model. This page has no files and no installation steps.
+The catch: somebody has to make that program for that exact unit. I did it for one FineDrive BF300 with Windows Embedded Compact 7. Yours may behave differently, so there are no files or steps here.
 
 ## What is inside this one
 
-This unit runs Windows Embedded Compact 7, from the Windows CE family. It is not an Android device.
+Windows, right there in the dashboard. The full name is Windows Embedded Compact 7, from the Windows CE family.
 
-The BF300 is a Korean unit. [Korean press reported it in January 2013](https://www.autoview.co.kr/ko-kr/articles/46886). Ours sits in a 2014 Chevrolet Captiva. It has a Telechips TCC892x chip, a screen of 1024 by 600 dots, and 816 MB of memory that programs can use. The factory menus are in Korean.
+The BF300 is a Korean unit, and [the Korean press wrote about it in January 2013](https://www.autoview.co.kr/ko-kr/articles/46886). Mine sits in a 2014 Chevrolet Captiva. Inside are a Telechips TCC892x chip and 816 MB of memory that programs can use. The screen has 1024 by 600 dots, and the factory menus are in Korean.
 
 <!-- media: photo-screen-side -->
 
 ## Seen in the car
 
-The new program is written in C++, a common programming language, for this one unit. About 22 seconds after the ignition comes on, its Home screen is there. From there you can open:
+About 22 seconds after the ignition comes on, my Home screen is there. From it I can open:
 
 - Music from a USB stick, with sound settings
 - Weather, hour by hour
@@ -36,25 +34,27 @@ The new program is written in C++, a common programming language, for this one u
 - The apps of an Android phone, on the same screen
 
 ![Music screen in Ukrainian, night look: a large track name, the artist under it, a list button, previous, pause and next buttons, and a row of five buttons below](../../assets/screens/site-music.png)
-*Music, night look. Demo data, drawn on a computer. Interface text in Ukrainian.*
+*Music, by night. Drawn on a computer with demo data.*
 
 ![Sound screen in Ukrainian: four sound presets on the left, five equaliser sliders from 60 to 10k in the middle position, and a switched-off option for louder sound at speed](../../assets/screens/day-sound.png)
-*Sound settings. Of these, only the equaliser is confirmed in the car. Demo data, drawn on a computer. Interface text in Ukrainian.*
+*Sound settings, drawn on a computer. Of these, I have checked only the equaliser in the car.*
 
-The factory system was not removed. It can still be opened, and the reversing camera still comes first.
+The factory system is still in there and opens when I want it. The reversing camera comes before everything.
 
 ## Not yet seen in the car
 
-Some phone features are still waiting for a test in the car. One of them is a video playing in the small window over Waze, for passengers or a parked car. The full list is on the page about [phone apps on an old car screen](/phone-apps-old-car-screen/).
+A video playing in the small window over Waze, for one. That and the rest of the waiting list are on the page about [phone apps on an old car screen](/phone-apps-old-car-screen/).
 
 ## What it is built with
 
-The system on this unit has many names. Microsoft called it Windows Embedded Compact 7; people also write WEC7, WinCE 7 or Windows CE 7. This is what runs on it, and beside it.
+In plain words: one program draws the whole screen by itself, dot by dot, with no browser inside and no ready-made buttons. A second, tiny program starts it and keeps an eye on it. The phone has an app of its own.
+
+Now the names. The system goes by Windows Embedded Compact 7, WEC7, WinCE 7 or Windows CE 7, and all four are the same thing.
 
 | Part | What is used | Why |
 |---|---|---|
 | Unit | Telechips TCC892x with one ARM core and Mali-400 MP graphics | It is what the factory built in |
-| Interface | C++17 and plain Win32, without MFC or .NET | Written from scratch for this one unit |
+| Interface | C++17 and plain Win32, without MFC or .NET | Made from scratch for this one unit |
 | Drawing | GDI into a 32-bit buffer; DirectDraw only waits for the screen's refresh | OpenGL ES was tried on the unit, and its picture was less even |
 | Compiler | GCC 9.3 from the CeGCC toolchain (arm-mingw32ce), in Docker | Programs for the unit are built on an ordinary computer |
 | Phone app | Kotlin, for Android 8 and newer by its settings; used on one phone with Android 12 | Shizuku lets it open a virtual display for the apps |
@@ -69,24 +69,24 @@ How the phone's picture travels is on the page about [phone apps on an old car s
 
 ## Is this Android Auto, CarPlay or Android?
 
-None of the three. The unit still runs Windows. The phone's apps stay on the phone, and only their picture comes to the car. Other owners have taken other routes, and two of the projects below are about Android Auto and CarPlay.
+None of the three. It is still Windows, and the phone's apps stay on the phone. Only their picture comes to the car. If Android Auto or CarPlay is what you are after, two of the projects below are about exactly that.
 
 ## What can go wrong
 
-A unit keeps the things it needs for starting in its boot memory. A mistake there can make the whole unit unusable. So this page gives no steps.
+The whole unit, for good. What it needs to start is kept in its boot memory, and one mistake there can make it unusable.
 
 ## Other people's Windows CE car projects
 
-These are not ours. We have not tested them, and you would use them at your own risk. The descriptions come from their own pages.
+I am not the only one. These belong to other people, I have not tried them, and the descriptions come from their own pages.
 
 - [WindowsCE-car-mod](https://github.com/Suoliman/WindowsCE-car-mod): a new home screen, music player and offline map on the factory screen of a 2011 Hyundai Grandeur.
 - [CarPlay-for-windowsCE](https://github.com/Suoliman/CarPlay-for-windowsCE): from the same author. An old Android phone receives CarPlay and passes the picture to the car by cable.
 - [aaview-ce](https://github.com/TheSecondPath/aaview-ce): wireless Android Auto on the factory unit of a 2014 Hyundai Veloster, with a Raspberry Pi, a small separate computer.
 
-Each was made for a particular car. Yours may have a different chip or a different version of the system.
+Each was made for one particular car, just like mine.
 
 ## Where to start with your own unit
 
-First find out what you have. Look for the model on the label and for the system name on an information screen, if your unit has one. Write down the system and the chip. Then open the projects above and compare.
+Find out what you have. The model is on the label, and the system name may be on an information screen. Write down the system and the chip, then compare with the projects above.
 
-To see how this one was understood and tested, step by step, read [how the interface was made](/how-it-was-made/). The short version of the whole project is on [the home page](/).
+How I got to know mine is in [how the interface was made](/how-it-was-made/). The short version is on [the home page](/).

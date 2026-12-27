@@ -9,8 +9,8 @@ const INNER = ["how-it-was-made", "windows-ce-car-head-unit", "phone-apps-old-ca
 const OWN = { uk: ["uk/android-magnitola-chy-staryi-ekran"] };
 const own = (l) => OWN[l] ?? [];
 const isOwn = (s, l) => l === "en" || own(l).includes(s);
-const SEEN = { en: /^Seen in the car/, uk: /^Бачили в авто/, ko: /^실제 차에서 확인함/ };
-const NOT_YET = { en: /^Not yet seen/, uk: /^Ще не бачили/, ko: /^아직 차에서/ };
+const SEEN = { en: /^Seen in the car/, uk: /^Бачив в авто/, ko: /^실제 차에서 확인함/ };
+const NOT_YET = { en: /^Not yet seen/, uk: /^Ще не бачив/, ko: /^아직 차에서/ };
 const APPS = { en: "The phone's apps on the car screen", uk: "Програми телефону на екрані Captiva", ko: "구형 네비에 휴대폰 앱 화면 띄우기" };
 const WIDE = "(min-width:1140px) 1024px, calc(100vw - 48px)";
 /* Two in a row in the strip "In the car", never larger than the file. */
