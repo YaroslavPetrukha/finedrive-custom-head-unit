@@ -51,7 +51,7 @@ const script = squeezeJs([...["en", "uk", "ko"].map((l) => read(`demo/strings/${
 
 const LATIN = ["unbounded-latin", "manrope-latin"];
 const FONT = { en: LATIN, uk: ["unbounded-cyrillic", "manrope-cyrillic", ...LATIN], ko: ["kr-page", ...LATIN] };
-const fontPreload = (p) => FONT[p.lang].map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${cfg.base}fonts/${f}.woff2">\n`).join("");
+const fontPreload = (p) => (p.type === "404" ? [...LATIN, "manrope-cyrillic", "kr-used"] : FONT[p.lang]).map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${cfg.base}fonts/${f}.woff2">\n`).join("");
 const heroHome = Object.fromEntries(["en", "uk", "ko"].map((l) => [l, read(`site/src/hero-${l}.html`).trim().replaceAll('inert=""', "inert")]));
 const t = makeTemplates({ cfg, strings, media, css, heroHome, fontPreload });
 

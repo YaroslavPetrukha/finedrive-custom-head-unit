@@ -82,7 +82,10 @@
 @media (min-width:700px) and (max-width:1199px){.fig small{display:none}}
 .fig{white-space:nowrap}.fig small{margin-left:.35em;font:600 clamp(20px,1.7vw,26px)/1 var(--text);letter-spacing:0;color:var(--mu)}
 .scale .lab{display:block;margin-top:28px;line-height:1.4}
-.time .video{margin-top:56px}
+.time .video{margin-top:56px;max-width:none;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,3.4vw,64px);align-items:end}
+.time .video video{width:100%}
+.tell{font-size:clamp(20px,1.85vw,34px);line-height:1.4}
+@media (max-width:899px){.time .video{grid-template-columns:minmax(0,1fr);gap:20px}}
 @media (prefers-reduced-motion:no-preference){
   .js .scale::after{transform:scaleX(0)}
   .js .scale.seen::after{transform:none;transition:transform 1.4s cubic-bezier(.45,.05,.25,1)}

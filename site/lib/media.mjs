@@ -38,11 +38,11 @@ export async function loadMedia({ root, cfg, dir }) {
     return `<figure class="${["photo", `is-${manifest[id].kind}`, cls].filter(Boolean).join(" ")}">${photo(id, lang, opts)}${caption(id, lang)}</figure>`;
   }
 
-  function video(id, lang) {
+  function video(id, lang, more = "") {
     if (!has(id) || manifest[id].type !== "video") return "";
     const m = manifest[id], v = index.items[id];
     return `<figure class="video is-${m.kind}"><video controls playsinline preload="none" poster="${url(`${id}-poster.webp`)}" width="${v.width}" height="${v.height}" aria-label="${esc(m.alt[lang])}">` +
-      `<source src="${url(`${id}.mp4`)}" type="video/mp4"></video>${caption(id, lang)}</figure>`;
+      `<source src="${url(`${id}.mp4`)}" type="video/mp4"></video>${more ? `<figcaption><p class="tell">${esc(more)}</p><p class="cap">${badge(id, lang)} ${esc(m.caption[lang])}</p></figcaption>` : caption(id, lang)}</figure>`;
   }
 
   function videoData(lang, id = "video-start") {

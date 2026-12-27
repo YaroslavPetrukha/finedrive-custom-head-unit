@@ -15,7 +15,11 @@ const APPS = { en: "The phone's apps on the car screen", uk: "Програми �
 const WIDE = "(min-width:1140px) 1024px, calc(100vw - 48px)";
 /* Two in a row in the strip "In the car", never larger than the file. */
 const HALF = "(min-width:1100px) 440px, (min-width:700px) 46vw, calc(100vw - 32px)";
-const PHOTO = "(min-width:1130px) 1080px, calc(100vw - 32px)";
+const PHOTO = "(min-width:1000px) 60vw, calc(100vw - 32px)";
+const DUO = "(min-width:1920px) 890px, (min-width:1000px) 46vw, calc(100vw - 48px)";
+
+/* Short sections of the reading pages that stand side by side: the first of each two. */
+const PAIRS = new Set(["Is this Android Auto, CarPlay or Android?", "Why there is no guide to the boot memory", "If you want real Android Auto", "Коли старого екрана може вистачити"]);
 
 /* Sections that other pages link to keep a name of their own. */
 const ANCHORS = { "What it is built with": "built-with" };
@@ -65,16 +69,19 @@ ${tail}</body>
 <ul>${Object.keys(HOME).map((l) => `<li><a href="${at(HOME[l])}" lang="${l}" hreflang="${l}">${NAMES[l]}</a></li>`).join("")}<li><a href="${cfg.repo}">GitHub</a></li></ul></nav></footer>`;
 
   /* ---------- content ---------- */
-  const shot = (b) => `<figure class="shot"><div class="bezel">${media.screen(b.name, { alt: b.alt, sizes: WIDE })}</div>${b.caption ? `<figcaption class="cap">${inline(b.caption, cfg.base)}</figcaption>` : ""}</figure>`;
+  const shot = (b, sizes = WIDE) => `<figure class="shot"><div class="bezel">${media.screen(b.name, { alt: b.alt, sizes })}</div>${b.caption ? `<figcaption class="cap">${inline(b.caption, cfg.base)}</figcaption>` : ""}</figure>`;
   const photo = (id, lang) => media.has(id) ? media.figure(id, lang, { sizes: PHOTO, cls: "single" }) : "";
 
-  /** Blocks of one section: text runs in .body, pictures between them at full width. */
+  /** Blocks of one section: text runs in .body, pictures between them at full width. On reading pages tables get the full width too, and two pictures in a row share it. */
   const flow = (list, page, place, special) => {
     let out = "", run = "";
     const flush = () => { if (run) out += `<div class="body">${run}</div>`; run = ""; };
-    for (const b of list) {
-      const own = special && special(b);
+    const wide = page.type !== "home";
+    for (let i = 0; i < list.length; i++) {
+      const b = list[i], own = special && special(b);
       if (own) { flush(); out += own; }
+      else if (wide && b.t === "table") { flush(); out += block(b, { base: cfg.base }); }
+      else if (wide && b.t === "img" && list[i + 1]?.t === "img") { flush(); out += `<div class="duo">${shot(b, DUO)}${shot(list[++i], DUO)}</div>`; }
       else if (b.t === "img") { flush(); out += shot(b); }
       else if (b.t === "place") { const h = place(b.id); if (h) { flush(); out += h; } }
       else run += block(b, { base: cfg.base });
@@ -83,7 +90,7 @@ ${tail}</body>
     return out;
   };
 
-  const seenList = (b, cls) => `<ul class="facts ${cls}">${b.items.map((x) => {
+  const seenList = (b, cls) => `<ul class="facts ${cls}${b.items.some((x) => x.startsWith("**")) ? "" : " plain"}">${b.items.map((x) => {
     const m = x.match(/^\*\*(.+?)\*\*\s*(.*)$/);
     return m ? `<li><strong>${inline(cls === "is-seen" ? m[1].replace(/[.:]$/, "") : m[1], cfg.base)}</strong> <span>${inline(m[2].replace(/^,\s*/, ""), cfg.base)}</span></li>` : `<li><span>${inline(x, cfg.base)}</span></li>`;
   }).join("")}</ul>`;
@@ -149,7 +156,7 @@ ${tail}</body>
 
   const time = (page, t) => `<section class="time" aria-labelledby="h-time"><h2 id="h-time">${esc(t.timeTitle)}</h2>
 <ol class="scale" id="scale"><li class="s0"><span class="lab">${esc(t.power)}</span></li><li class="s5"><span class="fig" aria-hidden="true">5<small>${esc(t.sec)}</small></span><span class="lab">${t.emblem}</span></li><li class="s17"><span class="fig" aria-hidden="true">17<small>${esc(t.sec)}</small></span><span class="lab">${t.first}</span></li><li class="s22"><span class="fig" aria-hidden="true">22<small>${esc(t.sec)}</small></span><span class="lab">${t.homeAt}</span></li></ol>
-${media.has("video-start") ? media.video("video-start", page.lang) : ""}</section>`;
+${media.has("video-start") ? media.video("video-start", page.lang, t.timeText) : ""}</section>`;
 
   function home(page, pages) {
     const t = strings[page.lang], list = [];
@@ -182,9 +189,9 @@ ${foot(page, t)}`;
   function inner(page, pages) {
     const t = strings[page.lang];
     const first = (...ids) => { for (const id of ids) { const h = photo(id, page.lang); if (h) return h; } return ""; };
-    const film = page.slug === "how-it-was-made" && media.has("film-factory-start") ? `<div class="body"><h3>${esc(t.howFilm)}</h3></div>${media.video("film-factory-start", page.lang)}` : "";
+    const film = page.slug === "how-it-was-made" && media.has("film-factory-start") ? media.video("film-factory-start", page.lang) : "";
     const place = (id) => ({
-      "photo-screen-front": () => first("photo-today-home", "photo-reversing-night") + film,
+      "photo-screen-front": () => { const now = first("photo-today-home", "photo-reversing-night"); return film ? `<div class="duo">${film}${now}</div>` : now; },
       "photo-screen-side": () => first("photo-today-home", "photo-factory-menu"),
       "photo-hand-dock": () => drawing(t),
       "video-phone": () => media.video("video-phone", page.lang),
@@ -195,8 +202,8 @@ ${top(page, t)}
 <nav class="crumbs" aria-label="${esc(t.nav.crumbs)}"><ol><li><a href="${at(HOME[page.lang])}">${esc(t.nav[""])}</a></li><li aria-current="page">${esc(t.nav[page.slug])}</li></ol></nav>
 <article>
 <h1>${esc(page.h1)}</h1>
-<div class="lead-in"><div class="intro">${flow(page.doc.intro, page, place)}</div>${glance(page)}</div>
-${page.doc.sections.map((s, i) => section(s, i, page, place)).join("\n")}
+<div class="lead-in"><div class="opening">${block(page.doc.intro[0], cfg)}</div>${flow(page.doc.intro.slice(1), page, place)}${glance(page)}</div>
+${page.doc.sections.map((s, i, all) => (PAIRS.has(s.title) ? '<div class="two">' : "") + section(s, i, page, place) + (PAIRS.has(all[i - 1]?.title) ? "</div>" : "")).join("\n")}
 </article>
 <nav class="more" aria-labelledby="h-more"><h2 id="h-more">${esc(t.next)}</h2><ul>${[HOME[page.lang], ...own(page.lang), ...INNER].filter((s) => s !== page.slug && (s || page.lang !== "en")).map((s) => `<li><a href="${at(s)}"${s === HOME[page.lang] || isOwn(s, page.lang) ? "" : ' hreflang="en"'}>${esc(s === HOME[page.lang] || isOwn(s, page.lang) ? pages.find((p) => p.slug === s).h1 : t.nav[s])}</a></li>`).join("")}</ul></nav>
 ${ask(t)}

@@ -119,6 +119,28 @@ export async function regress(b, url, name, fail) {
     await t.context().close();
   });
 
+  /* Reading pages use the whole width: the comparison table, and every row of the page. */
+  await run("full width", async bad => {
+    for (const p of ["how-it-was-made/", "windows-ce-car-head-unit/", "phone-apps-old-car-screen/", "uk/android-magnitola-chy-staryi-ekran/"]) {
+      for (const [w, h] of [[320, 640], [1280, 800], [1440, 900], [1920, 1080], [2560, 1440]]) {
+        const t = await open(p, { viewport: { width: w, height: h } });
+        const r = await t.evaluate(() => {
+          const a = document.querySelector("article").getBoundingClientRect();
+          const part = e => { const k = [...e.children].map(x => x.getBoundingClientRect()).filter(x => x.width); return (Math.max(...k.map(x => x.right)) - a.left) / a.width; };
+          return { sw: document.documentElement.scrollWidth, W: document.documentElement.clientWidth,
+            tables: [...document.querySelectorAll("article table")].map(e => e.getBoundingClientRect().width / a.width),
+            rows: [...document.querySelectorAll("article .sec, article .lead-in")].filter(e => !e.closest(".two")).map(e => [e.querySelector("h2")?.textContent ?? "opening", part(e)]) };
+        });
+        if (r.sw > r.W) bad(`/${p} ${w} px scrolls sideways, ${r.sw}`);
+        if (w > 1000) {
+          for (const x of r.tables) if (x < .9) bad(`/${p} ${w} px: a table fills only ${Math.round(x * 100)} %`);
+          for (const [n, x] of r.rows) if (x < .9) bad(`/${p} ${w} px: "${n}" fills only ${Math.round(x * 100)} %`);
+        }
+        await t.context().close();
+      }
+    }
+  });
+
   for (const p of ["", "uk/", "ko/"]) await run(`small picture /${p}`, async bad => {
     const t = await open(p), says = () => t.locator("#other").evaluate(e => { const s = e.querySelector(".small"), i = e.querySelector("img"); return e.classList.contains("is-after") ? "new:" + (s.getAttribute("role") === "img" ? s.getAttribute("aria-label") : "") + (i.closest("[aria-hidden=true]") ? "" : "+old") : "old:" + (i.closest("[aria-hidden=true]") ? "" : i.alt); });
     const a = await says(); await t.locator("#turn").click(); const c = await says();
