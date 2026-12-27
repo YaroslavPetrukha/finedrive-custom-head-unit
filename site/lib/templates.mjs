@@ -62,11 +62,11 @@ ${tail}</body>
   };
 
   const issue = (t) => `${cfg.repo}/issues/new?template=${encodeURIComponent(cfg.issueTemplate)}&title=${encodeURIComponent(t.askTitle)}`;
-  const ask = (t) => `<section class="ask" aria-labelledby="h-ask"><h2 id="h-ask">${esc(t.ask)}</h2><div><a class="go" href="${esc(issue(t))}">${esc(t.askBtn)}</a><p class="cap">${esc(t.askNote)}</p></div></section>`;
+  const ask = (t) => `<section class="ask" aria-labelledby="h-ask"><h2 id="h-ask">${esc(t.ask)}</h2><div><p class="ways"><a class="go" href="${cfg.telegram}">${esc(t.askTelegram)}</a><a class="btn" href="mailto:${cfg.email}">${cfg.email}</a><a class="btn" href="${esc(issue(t))}">${esc(t.askBtn)}</a></p><p class="cap">${esc(t.askNote)}</p></div></section>`;
 
   const foot = (page, t) => `<footer><p class="sign"><a href="${cfg.repo.replace(/\/[^/]+$/, "")}" rel="author">${sign("end")}</a></p><div>${t.foot.map((x) => `<p>${esc(x)}</p>`).join("")}</div>
 <nav aria-label="${esc(t.all)}"><ul>${["", ...own(page.lang), ...INNER].map((s) => s === "" ? `<li><a href="${at(HOME[page.lang])}">${esc(t.nav[""])}</a></li>` : `<li><a href="${at(s)}"${isOwn(s, page.lang) ? "" : ' hreflang="en"'}>${esc(t.nav[s])}</a></li>`).join("")}</ul>
-<ul>${Object.keys(HOME).map((l) => `<li><a href="${at(HOME[l])}" lang="${l}" hreflang="${l}">${NAMES[l]}</a></li>`).join("")}<li><a href="${cfg.repo}">GitHub</a></li></ul></nav></footer>`;
+<ul>${Object.keys(HOME).map((l) => `<li><a href="${at(HOME[l])}" lang="${l}" hreflang="${l}">${NAMES[l]}</a></li>`).join("")}<li><a href="${cfg.telegram}">Telegram</a></li><li><a href="mailto:${cfg.email}">${cfg.email}</a></li><li><a href="${cfg.repo}">GitHub</a></li></ul></nav></footer>`;
 
   /* ---------- content ---------- */
   const shot = (b, sizes = WIDE) => `<figure class="shot"><div class="bezel">${media.screen(b.name, { alt: b.alt, sizes })}</div>${b.caption ? `<figcaption class="cap">${inline(b.caption, cfg.base)}</figcaption>` : ""}</figure>`;

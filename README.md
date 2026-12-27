@@ -71,7 +71,7 @@ First a test on the computer, then a drive, then the unit's log. The idea, the p
 
 ## Made by
 
-**Petrukha Soft**, [@YaroslavPetrukha](https://github.com/YaroslavPetrukha).
+**Petrukha Soft**, [@YaroslavPetrukha](https://github.com/YaroslavPetrukha). Write to me on Telegram, [@Petrukha](https://t.me/Petrukha), or to [yaroslavpetrukha08@gmail.com](mailto:yaroslavpetrukha08@gmail.com).
 
 ## Not affiliated
 

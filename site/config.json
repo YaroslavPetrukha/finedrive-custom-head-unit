@@ -3,6 +3,8 @@
   "base": "/finedrive-custom-head-unit/",
   "published": true,
   "repo": "https://github.com/YaroslavPetrukha/finedrive-custom-head-unit",
+  "telegram": "https://t.me/Petrukha",
+  "email": "yaroslavpetrukha08@gmail.com",
   "maker": "Petrukha Soft",
   "issueTemplate": "finedrive-model.yml"
 }

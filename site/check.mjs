@@ -53,6 +53,7 @@ function check(where, ref, fromUrl, kind) {
   if (/^(data|blob):/i.test(ref)) return;
   let t;
   try { t = target(ref, fromUrl); } catch { return bad(where, `address cannot be read: ${ref}`); }
+  if (ref === "mailto:yaroslavpetrukha08@gmail.com") return; /* the owner's public address */
   if (t.other) return bad(where, `unexpected address type: ${ref}`);
   if (t.out) {
     if (t.sameHost) return bad(where, `address leaves the base path: ${ref}`);
@@ -236,7 +237,7 @@ const RULES = [
   [/<!--\s*(OWNER|PLACE)/, "a private note (OWNER or PLACE)"],
   [/\bClaude\b|\bAI\b|(?<!\p{L})ШІ(?!\p{L})|штучн\p{L}* інтелект|인공지능/u, "a mention of AI outside /how-it-was-made/", "ai"],
   [/exact size/i, "“exact size”"], [/최초/, "최초"], [/양방향 터치/, "양방향 터치"], [/한국형 캡티바/, "한국형 캡티바"],
-  [/[\w.+-]+@[\w-]+\.[a-z]{2,}/i, "an e-mail address"], [/[ыэъёЫЭЪЁ]/, "a Russian-only letter"]
+  [/(?!yaroslavpetrukha08@gmail\.com)(?<![\w.+-])[\w.+-]+@[\w-]+\.[a-z]{2,}/i, "an e-mail address"], [/[ыэъёЫЭЪЁ]/, "a Russian-only letter"]
 ];
 for (const f of files.filter((f) => /\.(html|css|m?js|json|xml|txt|svg|vtt|webmanifest)$/.test(f))) {
   const raw = readFileSync(join(dist, f), "utf8");

@@ -40,7 +40,7 @@ function alternates(cfg, pages) {
 function jsonld(page, { cfg, media }) {
   const url = pageUrl(cfg, page.slug), home = pageUrl(cfg, "");
   const owner = cfg.repo.split("/").slice(0, 4).join("/");
-  const author = { "@type": "Person", "@id": owner + "#owner", name: owner.split("/").pop(), url: owner };
+  const author = { "@type": "Person", "@id": owner + "#owner", name: owner.split("/").pop(), url: owner, sameAs: [cfg.telegram] };
   const types = page.schema || [];
   const site = { "@id": home + "#website" };
   const graph = [];
