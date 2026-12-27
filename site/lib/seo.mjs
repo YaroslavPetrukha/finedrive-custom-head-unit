@@ -20,7 +20,8 @@ const INNER = {
 const inner = (page) => INNER[path(page.slug).replace(/\/$/, "")];
 const cardAlt = (page) => (inner(page) || [])[1] || CARD_ALT[page.lang];
 // Which film each page shows. A film that is not in the media index gives no VideoObject.
-const FILMS = { "": "film-early-night", uk: "film-early-night", ko: "film-early-night", "how-it-was-made": "film-factory-start" };
+const HOME_FILMS = ["video-start", "video-phone", "film-early-night"];
+const FILMS = { "": HOME_FILMS, uk: HOME_FILMS, ko: HOME_FILMS, "how-it-was-made": ["film-factory-start"], "phone-apps-old-car-screen": ["video-phone"] };
 const FILMS_FROM = "2026-12-27"; // the owner allowed them on the site that day
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -65,10 +66,10 @@ function jsonld(page, { cfg, media }) {
   });
 
   // Only with a real film, and only on the pages that show it.
-  const filmId = FILMS[path(page.slug).replace(/\/$/, "")];
-  const v = filmId && media && media.videoData ? media.videoData(page.lang, filmId) : null;
-  if (v) {
-    const film = { "@type": "VideoObject", "@id": url + "#video", inLanguage: page.lang, ...v };
+  for (const filmId of FILMS[path(page.slug).replace(/\/$/, "")] || []) {
+    const v = media && media.videoData ? media.videoData(page.lang, filmId) : null;
+    if (!v) continue;
+    const film = { "@type": "VideoObject", "@id": url + "#" + filmId, inLanguage: page.lang, ...v };
     film.uploadDate = [FILMS_FROM, cfg.datePublished, v.uploadDate].filter(Boolean).sort().pop();
     delete film["@context"];
     if (film.contentUrl) film.contentUrl = fileUrl(cfg, film.contentUrl);

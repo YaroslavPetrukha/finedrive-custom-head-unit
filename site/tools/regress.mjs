@@ -51,8 +51,9 @@ export async function regress(b, url, name, fail) {
   await run("start-up labels", async bad => {
     for (const lang of ["", "uk/", "ko/"]) for (const width of [720, 1024, 1440, 1920]) {
       const t = await demo(lang); await t.setViewportSize({ width, height: 900 });
-      const gap = await t.evaluate(() => document.querySelector(".s14 .lab").getBoundingClientRect().left - document.querySelector(".s8 .lab").getBoundingClientRect().right);
-      if (gap < 12) bad(`/${lang} at ${width}: ${Math.round(gap)} px between the labels`);
+      const gaps = await t.evaluate(() => [".lab", ".fig"].flatMap((q) => [["s0", "s5"], ["s5", "s17"], ["s17", "s22"]].filter(([a]) => document.querySelector(`.${a} ${q}`))
+        .map(([a, b]) => [`${a} and ${b} ${q}`, document.querySelector(`.${b} ${q}`).getBoundingClientRect().left - document.querySelector(`.${a} ${q}`).getBoundingClientRect().right])));
+      for (const [name, gap] of gaps) if (gap < 12) bad(`/${lang} at ${width}: ${Math.round(gap)} px between ${name}`);
     }
   });
 

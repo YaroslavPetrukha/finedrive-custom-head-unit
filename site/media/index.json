@@ -1,5 +1,41 @@
 {
  "items": {
+  "video-start": {
+   "width": 960,
+   "height": 800,
+   "duration": 38.0,
+   "bytes": 2722913,
+   "uploadDate": "2026-12-27",
+   "mark": "5d19368291d25de8"
+  },
+  "photo-today-home": {
+   "width": 1080,
+   "height": 760,
+   "widths": [
+    480,
+    800,
+    1080
+   ],
+   "mark": "77c640b5eb12bb6e"
+  },
+  "photo-today-splash": {
+   "width": 1080,
+   "height": 760,
+   "widths": [
+    480,
+    800,
+    1080
+   ],
+   "mark": "ca37c16f610f4013"
+  },
+  "video-phone": {
+   "width": 960,
+   "height": 800,
+   "duration": 33.5,
+   "bytes": 1965704,
+   "uploadDate": "2026-12-27",
+   "mark": "77d9f2e0f1ee422a"
+  },
   "film-early-night": {
    "width": 960,
    "height": 768,

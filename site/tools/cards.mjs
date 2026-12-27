@@ -15,6 +15,8 @@ const face = (name, file) => `@font-face{font-family:${name};font-weight:200 900
 const before = data(join(root, "assets/car/factory-menu-flat.jpg"), "image/jpeg");
 const after = data(join(root, "assets/screens/day-home.png"), "image/png");
 
+const sign = data(join(root, "assets/petrukha-soft.svg"), "image/svg+xml");
+
 const CARDS = {
   en: { hero: ["Old unit.", "New look."], sub: "FineDrive BF300 in a Chevrolet Captiva", note: "Top: the factory menu, photographed in the car.<br>Bottom: the new Home, demo data, drawn on a computer." },
   uk: { hero: ["Було.", "Стало."], sub: "FineDrive BF300 у Chevrolet Captiva", note: "Угорі: заводське меню, фото з машини.<br>Унизу: нова Головна, дані для прикладу, намальовано на комп’ютері." },
@@ -39,13 +41,14 @@ h1{font:400 ${c.size || SIZE[lang]}px/1.14 U,K;letter-spacing:-.03em;white-space
 html[lang=ko] h1{font:500 ${SIZE[lang]}px/1.2 K}
 h1 span{display:block}h1 span+span{color:#5bd6e6}
 .sub{margin-top:30px}
+.sign{position:absolute;left:64px;top:50px;width:290px}
 .note{position:absolute;left:64px;bottom:44px;width:560px;font-size:18px;word-break:keep-all;color:#9aa3a6}
 .s{position:absolute;border-radius:20px;padding:10px;background:#2a3238}
 .s img{display:block;width:100%;border-radius:11px}
 .b{right:36px;top:43px;width:430px}
 .a{right:36px;top:327px;width:430px}
 .one{right:-190px;top:120px;width:690px}
-</style><div class="t"><h1><span>${c.hero[0]}</span><span>${c.hero[1]}</span></h1><p class="sub">${c.sub}</p></div>
+</style><img class="sign" src="${sign}" alt=""><div class="t"><h1><span>${c.hero[0]}</span><span>${c.hero[1]}</span></h1><p class="sub">${c.sub}</p></div>
 ${c.size ? "" : `<div class="s b"><img src="${before}" alt=""></div>`}<div class="s ${c.size ? "one" : "a"}"><img src="${after}" alt=""></div><p class="note">${c.note}</p></html>`;
 
 mkdirSync(join(out, "og"), { recursive: true });

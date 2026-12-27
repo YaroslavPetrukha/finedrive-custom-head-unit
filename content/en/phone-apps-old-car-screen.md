@@ -38,18 +38,22 @@ One drive with the phone's picture on the screen lasted over an hour. The unit's
 
 That is a few frames per second, so do not expect smooth video.
 
-## Which phone apps?
+## Seen in the car: the film of 27 December 2026
 
-Waze is one. The owner saw it on the car's screen.
+The phone connected by itself after a few seconds. The film then shows:
 
-That is the owner's own observation, not something from the log. The log counts the pictures that arrived. It does not record which app was in them.
+- **The tiles** for YouTube, music, Waze and the browser.
+- **Waze**, opened from our dock.
+- **A Back button** on the dock.
+- **A small window over Waze.** It opens, moves and closes. The page inside it had not loaded.
+
+<!-- media: video-phone -->
 
 ## Not yet seen in the car
 
-The next version has run only on the phone, with a stand-in for the car unit:
+These parts have run only on the phone, with a stand-in for the car unit:
 
-- **YouTube in a small window over Waze.** For passengers or a parked car only.
-- **A Back button** in the dock that works in every app.
+- **A video playing in the small window over Waze.** The window itself has been seen, a video in it has not. For passengers or a parked car only.
 - **The phone's own hotspot** as the link between phone and unit.
 - **A newer way of sending the picture** than the one in the drive above.
 

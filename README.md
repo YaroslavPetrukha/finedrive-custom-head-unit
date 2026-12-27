@@ -6,8 +6,8 @@
 ![Home screen in Ukrainian: clock, date, temperature, speed, a music track and a row of five buttons](assets/screens/day-home.png)
 *After: today's interface. Demo data, drawn on a computer. Interface text in Ukrainian.*
 
-![An early version of the new Home screen in the dashboard at night](assets/car/photo-home-night.jpg)
-*Early build, 22 December 2026, test data. Today's interface looks different: darker and calmer.*
+![The new Home screen on the unit's screen in the car](assets/car/photo-today-home.jpg)
+*The new Home screen. Filmed in the car, 27 December 2026.*
 
 A Korean navigation unit with Windows CE 7, in a 2014 Chevrolet Captiva, has a new interface in Ukrainian. Before that, in the owner's words, "the screen is there, but you cannot use it".
 
@@ -23,10 +23,11 @@ Only one BF300 was tested. There is no download. This is not Android Auto and no
 
 | Seen in the car | Not yet seen in the car |
 |---|---|
-| Starts by itself with the car | YouTube in a small window over Waze |
-| Clock, speed, weather, music from USB | A Back button that works in every app |
-| Car data through an adapter and an Android phone | The phone's own hotspot as the link |
-| Phone apps on the car screen, a few frames per second. The owner saw Waze there; the logs do not name the app | A newer way of sending the picture |
+| Starts by itself with the car | A video playing in the small window over Waze |
+| Clock, speed, weather, music from USB | The phone's own hotspot as the link |
+| Car data through an adapter and an Android phone | A newer way of sending the picture |
+| Phone apps on the car screen, a few frames per second. The film of 27 December 2026 shows the app tiles, Waze and a Back button on the dock | |
+| A small window over Waze that opens, moves and closes | |
 
 Video is for passengers or a parked car.
 
@@ -34,7 +35,7 @@ Video is for passengers or a parked car.
 
 - Chip: Telechips TCC892x. System: Windows Embedded Compact 7.
 - Screen: 1024x600.
-- After power: first picture at about 8 seconds, Home at about 14.
+- After the ignition comes on: the emblem within 5 seconds, our start screen at about 17, Home at about 22. Measured on the film from the car.
 - The phone's picture is 1024x498, shown one to one. Our dock with buttons takes the other 102 of 600 lines.
 - The factory system stays and can be opened. The reversing camera keeps priority.
 

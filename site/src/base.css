@@ -113,8 +113,9 @@ code{font-size:.92em}
 footer{padding:40px var(--m) 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;font-size:16px;color:var(--mu)}
 footer p+p{margin-top:6px}
 footer .sign{grid-column:1/-1}
-footer .sign a{font:500 clamp(32px,5vw,72px)/1.1 var(--poster);letter-spacing:-.02em;color:var(--tx);text-decoration:none}
-footer .sign a:hover{color:var(--ac)}
+footer .sign a,.top .name{display:inline-flex;align-items:center;min-height:44px}
+.top .name svg{width:228px;height:15px}
+footer .sign svg{width:min(100%,860px);height:auto;aspect-ratio:440/29}
 footer nav{display:flex;flex-wrap:wrap;gap:16px 72px}
 footer ul{list-style:none}
 footer a{display:inline-flex;align-items:center;min-height:36px;color:var(--mu)}
@@ -139,7 +140,7 @@ footer a{display:inline-flex;align-items:center;min-height:36px;color:var(--mu)}
   :root{--m:16px;--gap:88px}
   body{font-size:17px}
   .cap{font-size:14px}
-  .top{font-size:14px;padding-top:4px;gap:0 10px}.top nav{gap:0 9px}.top .name,.top nav:not(.pages){font-size:13px}.top .pages{order:3;width:100%;flex-wrap:wrap;gap:0 16px}
+  .top{font-size:14px;padding-top:4px;gap:0 10px}.top nav{gap:0 9px}.top nav:not(.pages){font-size:13px}.top .name svg{width:170px;height:11.2px}.top .pages{order:3;width:100%;flex-wrap:wrap;gap:0 16px}
   .bezel{--b:8px;--r:14px}
   .shot .bezel{margin-inline:-8px}
   .draw{grid-template-columns:minmax(0,1fr);margin-top:36px}

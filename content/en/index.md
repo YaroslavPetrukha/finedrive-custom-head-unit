@@ -26,21 +26,23 @@ The unit is a FineDrive BF300, a Korean navigator built into a 2014 Chevrolet Ca
 
 ## Seen in the car
 
-All of this ran on the real unit. Its own logs from December 2026 show it.
+All of this ran on the real unit. Its own logs from December 2026 show it, and so does the film from the car of 27 December.
 
-- **Start.** Our first picture appears about 8 seconds after power, and Home at about 14 seconds.
+- **Start.** After the ignition comes on, the emblem is there within 5 seconds, our start screen at about 17 seconds and Home at about 22. We measured this on the film.
 - **Home.** Clock, date, speed, weather and music on one screen.
 - **Weather.** With an hourly forecast from [Open-Meteo.com](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 - **Music.** From a USB stick, with an equaliser.
 - **Car data.** It comes from an OBD adapter, a small plug that reads the car's own data, through an Android phone.
 - **Two looks.** One for day, one for night.
 
+<!-- media: video-start -->
+
 ![Weather screen in Ukrainian: +2 degrees, cloudy, snow from 12:00, and a line of hourly temperatures from +2 at 10:00 to -2 at 16:00](../../assets/screens/site-weather.png)
 *Weather by the hour. Demo data, drawn on a computer. Interface text in Ukrainian.*
 
 ### The phone's apps on the car screen
 
-An Android phone can also send its apps to this screen, and touches go back to the phone. The owner saw Waze on the car's screen; the logs do not name the app. The picture changes only a few times per second, so video is for passengers or a parked car. [How the phone's apps reach the car screen](/phone-apps-old-car-screen/) has the numbers from one drive.
+An Android phone can also send its apps to this screen, and touches go back to the phone. The film of 27 December 2026 shows the phone connecting by itself, the tiles for its apps, Waze opened from our dock, and a Back button on the dock. A small window opens over Waze, moves and closes; the page inside it had not loaded. The picture changes only a few times per second, so video is for passengers or a parked car. [How the phone's apps reach the car screen](/phone-apps-old-car-screen/) has the numbers from one drive.
 
 ## What stays from the factory
 
@@ -52,8 +54,7 @@ The FineDrive system is still installed and can be opened. The reversing camera 
 
 So far these parts have run only on the phone, with a stand-in for the car unit:
 
-- A small YouTube window over Waze
-- A Back button that works in every app
+- A video playing in the small window over Waze
 - A connection through the phone's own hotspot
 - A newer way of sending the phone's picture
 

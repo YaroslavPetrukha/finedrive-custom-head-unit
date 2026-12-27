@@ -10,6 +10,7 @@ import { pageUrl } from "./lib/seo.mjs";
 const here = fileURLToPath(new URL(".", import.meta.url));
 const cfg = JSON.parse(readFileSync(join(here, "config.json"), "utf8"));
 const args = process.argv.slice(2);
+const root = join(here, "..");
 const dist = resolve(args.find((a) => !a.startsWith("--")) || join(here, "dist"));
 if (!existsSync(join(dist, "index.html"))) { console.error(`No index.html in ${dist}`); process.exit(1); }
 
@@ -220,6 +221,14 @@ catch { notes.add("not a git checkout: only the output was searched for metadata
 for (const [f, full] of [...files.filter((f) => MEDIA.test(f)).map((f) => ["output " + f, join(dist, f)]), ...committed]) {
   let h; try { h = hidden(readFileSync(full), f); } catch (e) { h = [`a structure that cannot be read (${e.message})`]; }
   if (h.length) bad(f, `carries ${h.join(", ")}`);
+}
+
+// ---- the first start-up numbers were wrong: the film shows 5, 17 and 22 seconds ----
+const OLD = /(?<![\d.,])(8|14)(<small>)?\s*(і 14 |and 14 )?(seconds?\b|sec\b|секунд|초)|\b(about|приблизно(?: за| через)?|약) (8|14)(?![\d.,:]| ?(V|В|°|km|км))|class="s(8|14)"/i;
+const OWN_FILES = ["README.md", "content/repo-readme.md", "content/README-uk.md", ["docs", "build-report-uk.md"].join("/"), "site/media.json", ...["en", "uk", "ko"].map((l) => `site/strings/${l}.json`)].map((f) => [f, join(root, f)]);
+for (const [f, at] of [...files.filter((f) => /\.(html|js|json|xml|txt|svg|vtt)$/.test(f)).map((f) => [f, join(dist, f)]), ...OWN_FILES.filter(([, at]) => existsSync(at))]) {
+  const m = decode(readFileSync(at, "utf8")).replace(/<\/?span[^>]*>/g, "").replace(/\\"/g, '"').match(OLD);
+  if (m) bad(f, `an old start-up number: ${m[0]}`);
 }
 
 // ---- words that must not be there ----

@@ -27,7 +27,7 @@ The BF300 is a Korean unit. [Korean press reported it in January 2013](https://w
 
 ## Seen in the car
 
-The new program is written in C++, a common programming language, for this one unit. About 14 seconds after power it is ready on its Home screen. From there you can open:
+The new program is written in C++, a common programming language, for this one unit. About 22 seconds after the ignition comes on, its Home screen is there. From there you can open:
 
 - Music from a USB stick, with sound settings
 - Weather, hour by hour
@@ -45,7 +45,7 @@ The factory system was not removed. It can still be opened, and the reversing ca
 
 ## Not yet seen in the car
 
-The newer phone features are still waiting for a test in the car. One of them is a YouTube window over Waze, for passengers or a parked car. The full list is on the page about [phone apps on an old car screen](/phone-apps-old-car-screen/).
+Some phone features are still waiting for a test in the car. One of them is a video playing in the small window over Waze, for passengers or a parked car. The full list is on the page about [phone apps on an old car screen](/phone-apps-old-car-screen/).
 
 ## What it is built with
 

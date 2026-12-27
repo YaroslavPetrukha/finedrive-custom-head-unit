@@ -63,10 +63,9 @@ The log does not say which app was on the phone. [The phone page](/phone-apps-ol
 
 ## Step 6: keep two lists
 
-What was seen in the car goes in one list, and the rest goes in the other. The first list is on [the main page](/). These four are still in the second, not yet seen in the car:
+What was seen in the car goes in one list, and the rest goes in the other. The first list is on [the main page](/). These three are still in the second, not yet seen in the car:
 
-- The small YouTube window over Waze
-- The Back button for every app
+- A video playing in the small window over Waze
 - The phone's own hotspot as the connection
 - The newer way of sending the picture
 

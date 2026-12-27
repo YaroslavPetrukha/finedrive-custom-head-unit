@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { html as block, inline, esc, plain, typo } from "./markdown.mjs";
 import { head } from "./seo.mjs";
 
@@ -25,6 +26,10 @@ const FACTS = {
   "phone-apps-old-car-screen": [["Tried on", "one FineDrive BF300"], ["Phone", "Android"], ["Picture", "1024 x 498, sent by the phone"], ["Dock", "102 lines, drawn by the car unit"], ["One drive", "over an hour, 24,113 frames, 1 dropped"], ["Not", "Android Auto or CarPlay"]],
 };
 
+// The owner's signature, drawn exactly as on the start screen. Each copy needs its own clip ids.
+const SIGN = readFileSync(new URL("../../assets/petrukha-soft.svg", import.meta.url), "utf8").replace(/<\?xml[^>]*>/, "").trim();
+const sign = (n) => SIGN.replace(/\b(id="|url\(#)([ps]1)/g, `$1${n}-$2`).replace(' xmlns="http://www.w3.org/2000/svg"', "");
+
 export function makeTemplates({ cfg, strings, media, css, heroHome, fontPreload }) {
   const at = (slug) => cfg.base + (slug ? slug + "/" : "");
   const langAttr = (l, page) => (l === page.lang ? "" : ` lang="${l}"`);
@@ -47,7 +52,7 @@ ${tail}</body>
 
   const top = (page, t) => {
     const cur = (s) => (s === page.slug && page.type !== "404" ? ' aria-current="page"' : "");
-    return `<header class="top"><a class="name" href="${at(HOME[page.lang])}"${cur(HOME[page.lang])}>${esc(cfg.maker)}</a>
+    return `<header class="top"><a class="name" href="${at(HOME[page.lang])}"${cur(HOME[page.lang])}>${sign("top")}</a>
 <nav class="pages" aria-label="${esc(t.nav.pages)}">${own(page.lang).map((s) => `<a href="${at(s)}"${cur(s)}>${esc(t.navShort[s])}</a>`).join("")}${t.navIn ? `<span class="in">${esc(t.navIn)}</span>` : ""}${INNER.map((s) => `<a href="${at(s)}"${cur(s)}${page.lang === "en" ? "" : ' hreflang="en"'}>${esc(t.navShort?.[s] ?? t.nav[s])}</a>`).join("")}</nav>
 <nav class="langs" aria-label="${esc(t.nav.langs)}">${Object.keys(HOME).map((l) => `<a href="${at(HOME[l])}" lang="${l}" hreflang="${l}"${cur(HOME[l])}>${NAMES[l]}</a>`).join("")}</nav></header>`;
   };
@@ -55,7 +60,7 @@ ${tail}</body>
   const issue = (t) => `${cfg.repo}/issues/new?template=${encodeURIComponent(cfg.issueTemplate)}&title=${encodeURIComponent(t.askTitle)}`;
   const ask = (t) => `<section class="ask" aria-labelledby="h-ask"><h2 id="h-ask">${esc(t.ask)}</h2><div><a class="go" href="${esc(issue(t))}">${esc(t.askBtn)}</a><p class="cap">${esc(t.askNote)}</p></div></section>`;
 
-  const foot = (page, t) => `<footer><p class="sign"><a href="${cfg.repo.replace(/\/[^/]+$/, "")}" rel="author">${esc(cfg.maker)}</a></p><div>${t.foot.map((x) => `<p>${esc(x)}</p>`).join("")}</div>
+  const foot = (page, t) => `<footer><p class="sign"><a href="${cfg.repo.replace(/\/[^/]+$/, "")}" rel="author">${sign("end")}</a></p><div>${t.foot.map((x) => `<p>${esc(x)}</p>`).join("")}</div>
 <nav aria-label="${esc(t.all)}"><ul>${["", ...own(page.lang), ...INNER].map((s) => s === "" ? `<li><a href="${at(HOME[page.lang])}">${esc(t.nav[""])}</a></li>` : `<li><a href="${at(s)}"${isOwn(s, page.lang) ? "" : ' hreflang="en"'}>${esc(t.nav[s])}</a></li>`).join("")}</ul>
 <ul>${Object.keys(HOME).map((l) => `<li><a href="${at(HOME[l])}" lang="${l}" hreflang="${l}">${NAMES[l]}</a></li>`).join("")}<li><a href="${cfg.repo}">GitHub</a></li></ul></nav></footer>`;
 
@@ -112,12 +117,12 @@ ${tail}</body>
 
   function strip(page, t) {
     const groups = [
-      ["factory", t.factoryGroup, ["photo-factory-start", "photo-factory-menu", "photo-reversing-day"]],
+      ["today", t.todayGroup, ["photo-today-home", "photo-today-splash", "video-phone", "photo-today-waze"]],
       ["early", t.earlyGroup, ["film-early-night", "photo-reversing-night", "photo-hand-dock"]],
-      ["today", t.todayGroup, ["photo-today-home", "photo-today-waze"]],
+      ["factory", t.factoryGroup, ["photo-factory-start", "photo-factory-menu", "photo-reversing-day"]],
     ].map(([kind, title, ids]) => {
-      const here = ids.filter((id) => media.has(id)), film = here.some((id) => id.startsWith("film"));
-      const items = here.map((id) => id.startsWith("film") ? media.video(id, page.lang) : media.figure(id, page.lang, { sizes: HALF })).join("");
+      const here = ids.filter((id) => media.has(id)), isFilm = (id) => /^(film|video)-/.test(id), film = isFilm(here[0] ?? "");
+      const items = here.map((id) => isFilm(id) ? media.video(id, page.lang) : media.figure(id, page.lang, { sizes: HALF })).join("");
       return items && `<div class="group is-${kind}"><h3>${esc(title)}</h3>${kind === "early" ? `<p class="note">${esc(t.carNote)}</p>` : ""}<div class="pair ${film && here.length === 3 ? "has-film" : `n${here.length}`}">${items}</div></div>`;
     }).join("");
     return groups && `<section class="sec incar" aria-labelledby="h-car"><h2 id="h-car">${esc(t.carTitle)}</h2>${groups}</section>`;
@@ -143,7 +148,7 @@ ${tail}</body>
 </section>`;
 
   const time = (page, t) => `<section class="time" aria-labelledby="h-time"><h2 id="h-time">${esc(t.timeTitle)}</h2>
-<ol class="scale" id="scale"><li class="s0"><span class="lab">${esc(t.power)}</span></li><li class="s8"><span class="fig" aria-hidden="true">8<small>${esc(t.sec)}</small></span><span class="lab">${t.first}</span></li><li class="s14"><span class="fig" aria-hidden="true">14<small>${esc(t.sec)}</small></span><span class="lab">${t.homeAt}</span></li></ol>
+<ol class="scale" id="scale"><li class="s0"><span class="lab">${esc(t.power)}</span></li><li class="s5"><span class="fig" aria-hidden="true">5<small>${esc(t.sec)}</small></span><span class="lab">${t.emblem}</span></li><li class="s17"><span class="fig" aria-hidden="true">17<small>${esc(t.sec)}</small></span><span class="lab">${t.first}</span></li><li class="s22"><span class="fig" aria-hidden="true">22<small>${esc(t.sec)}</small></span><span class="lab">${t.homeAt}</span></li></ol>
 ${media.has("video-start") ? media.video("video-start", page.lang) : ""}</section>`;
 
   function home(page, pages) {
@@ -182,6 +187,7 @@ ${foot(page, t)}`;
       "photo-screen-front": () => first("photo-today-home", "photo-reversing-night") + film,
       "photo-screen-side": () => first("photo-today-home", "photo-factory-menu"),
       "photo-hand-dock": () => drawing(t),
+      "video-phone": () => media.video("video-phone", page.lang),
     })[id]?.() ?? "";
     const body = `<a class="skip" href="#text">${esc(t.skip)}</a>
 ${top(page, t)}
@@ -196,7 +202,7 @@ ${page.doc.sections.map((s, i) => section(s, i, page, place)).join("\n")}
 ${ask(t)}
 </main>
 ${foot(page, t)}`;
-    return document_(page, pages, body, { tail: film ? `<script defer src="${cfg.base}film.js"></script>\n` : "" });
+    return document_(page, pages, body, { tail: body.includes("<video") ? `<script defer src="${cfg.base}film.js"></script>\n` : "" });
   }
 
   function lost(page, pages) {
